@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="no">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IMU-visning</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <main class="panel">
+        <h1>IMU-visning</h1>
+
+        <p class="status-row">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="status">Nettsiden er lastet</span>
+        </p>
+
+        <section class="visualisation" aria-label="3D-visning av IMU-orientering">
+            <canvas id="imu-canvas">
+                Nettleseren din støtter ikke Canvas.
+            </canvas>
+        </section>
+
+        <section class="orientation-data" aria-labelledby="orientation-heading">
+            <h2 id="orientation-heading">Quaternion</h2>
+
+            <dl class="quaternion-values">
+                <div>
+                    <dt>w</dt>
+                    <dd id="quaternion-w">—</dd>
+                </div>
+                <div>
+                    <dt>x</dt>
+                    <dd id="quaternion-x">—</dd>
+                </div>
+                <div>
+                    <dt>y</dt>
+                    <dd id="quaternion-y">—</dd>
+                </div>
+                <div>
+                    <dt>z</dt>
+                    <dd id="quaternion-z">—</dd>
+                </div>
+            </dl>
+        </section>
+
+        <p class="explanation">
+            Verdiene mottas direkte fra ESP32 med WebSocket.
+        </p>
+    </main>
+</body>
+</html>
